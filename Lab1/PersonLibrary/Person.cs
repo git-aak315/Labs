@@ -1,4 +1,4 @@
-﻿
+﻿using PersonLibrary;
 /// <summary>
 /// Пространство имен нашей библиотеки
 /// <summary>

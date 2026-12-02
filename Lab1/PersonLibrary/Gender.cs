@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 /// <summary>
 /// Пространство имен нашей библиотеки
 /// <summary>
-namespace PersonLib
+namespace PersonLibrary
 {
     /// <summary>
     /// Перечисление пола персон, который будет передаваться куда потребуется
