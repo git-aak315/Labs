@@ -21,13 +21,22 @@ namespace PersonLibrary
         /// </summary>
         public const int MinimumAge = 0;
 
-        //TODO: XML
+        //TODO: XML+
+        /// <summary>
+        /// Приватное строковое поле имя
+        /// </summary>
         private string _name;
 
-        //TODO: XML
+        //TODO: XML+
+        /// <summary>
+        /// Приватное строковое поле фамилия
+        /// </summary>
         private string _surname;
 
-        //TODO: XML
+        //TODO: XML+
+        /// <summary>
+        /// Приватное целочисленное поле возраст
+        /// </summary>
         private int _age;
 
         /// <summary>

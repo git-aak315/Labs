@@ -20,10 +20,16 @@ namespace PersonLibrary
         /// </summary>
         private const int GrowthFactor = 2;
 
-        //TODO: XML
+        //TODO: XML+
+        /// <summary>
+        /// Внутренний массив для хранения элементов списка
+        /// </summary>
         private Person[] _items;
 
-        //TODO: XML
+        //TODO: XML+
+        /// <summary>
+        /// Внутренний счетчик текущего количества элементов в списке
+        /// </summary>
         private int _count;
 
         /// <summary>

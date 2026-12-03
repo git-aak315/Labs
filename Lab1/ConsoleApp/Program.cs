@@ -2,15 +2,23 @@
 using System;
 using System.Reflection;
 
-//TODO: XML
+//TODO: XML+
+/// <summary>
+/// Класс для демонстрации  работы классов Person и PersonList,
+/// выполняет последовательностью выполнения программы
+/// </summary>
 internal class Program
 {
-    //TODO: XML
+    //TODO: XML+
+    /// <summary>
+    /// Точка входа в программу
+    /// </summary>
+    /// <param name="args">Аргументы командной строки</param>
     private static void Main(string[] args)
     {
-        //  Создание двух списков персон по 3 человека в каждом
+
         Person person1 = new Person(true);
-        // Конструктор с данными по умолчанию
+
         Person person2 = new Person("Иван", "Иванов", 18, Gender.Male);
         Person person3 = new Person("Петр", "Петров", 24, Gender.Female);
 
@@ -28,7 +36,6 @@ internal class Program
         secondList.Add(person5);
         secondList.Add(person6);
 
-        // Вывод содержимого списков на экран
         Console.WriteLine("Нажмите любую клавишу для " +
             "отображения списков...");
         Console.ReadKey();
@@ -41,7 +48,6 @@ internal class Program
             "(" + secondList.Count + " чел.):");
         PrintListInfo(secondList);
 
-        // Добавление нового человека в первый список
         Console.WriteLine("\nНажмите любую клавишу для " +
             "добавления в 1-й список...");
         Console.ReadKey();
@@ -54,14 +60,13 @@ internal class Program
         Console.WriteLine("\nНовый состав первого списка:");
         PrintListInfo(firstList);
 
-        // Копирование 2-го человека из 1-го списка в конец 2-го
         Console.WriteLine("\nНажмите любую клавишу для " +
             "копирования человека...");
         Console.ReadKey();
         Console.Clear();
 
-        //TODO: comments
-        secondList.Add(firstList[1]); // Копируем ссылку на объект
+        //TODO: comments+
+        secondList.Add(firstList[1]);
 
         Console.WriteLine("Проверка копирования " +
             "(один и тот же человек в обоих списках):");
@@ -70,7 +75,6 @@ internal class Program
         Console.WriteLine("\nВторой список:");
         PrintListInfo(secondList);
 
-        // Удаление 2-го человека из 1-го списка
         Console.WriteLine("\nНажмите любую клавишу " +
             "для удаления из 1-го списка...");
         Console.ReadKey();
@@ -85,7 +89,6 @@ internal class Program
         Console.WriteLine("\nВторой список:");
         PrintListInfo(secondList);
 
-        // Очистка второго списка
         Console.WriteLine("\nНажмите любую клавишу " +
             "для очистки 2-го списка...");
         Console.ReadKey();
@@ -97,12 +100,10 @@ internal class Program
         Console.WriteLine("Количество человек во 2-м списке: "
             + secondList.Count);
 
-        // Демонстрация ввода с клавиатуры (пункт 4)
         Console.WriteLine("\nСоздание новой персоны ");
         Person manualPerson = ReadPersonFromConsole();
         Console.WriteLine("\nВы успешно создали: " + manualPerson.GetInfo());
 
-        // Демонстрация рандома (пункт 5)
         Console.WriteLine("\nСлучайная персона ");
         Person randomPerson = Person.GetRandomPerson();
         Console.WriteLine("Сгенерирован: " + randomPerson.GetInfo());
@@ -141,19 +142,27 @@ internal class Program
         ExecuteWithValidation("Введите пол " +
             "(0 - Мужчина, 1 - Женщина): ", input =>
             {
-                //TODO: switch-case
-                if (input == "0")
+                //TODO: switch-case +
+                switch (input)
+                {
+                case "0":
                 {
                     tempPerson.Gender = Gender.Male;
+                    break;
                 }
-                else if (input == "1")
+
+                case "1":
                 {
                     tempPerson.Gender = Gender.Female;
+                    break;
                 }
-                else
+
+                default:
                 {
-                    throw new ArgumentException
-                    ("Введите корректное число (0 или 1)");
+                    throw new ArgumentException(
+                        "Введите корректное число (0 или 1)");
+                }
+
                 }
             });
 
@@ -175,13 +184,11 @@ internal class Program
             {
                 string input = Console.ReadLine() ?? string.Empty;
                 action(input);
-                // Если ошибки нет, выходим из цикла
                 return;
             }
             catch (Exception ex) when
             (ex is ArgumentException || ex is FormatException)
             {
-                // Ловим только ошибки валидации данных
                 Console.WriteLine($"Ошибка: {ex.Message}");
             }
         }
