@@ -2,14 +2,12 @@
 using System;
 using System.Reflection;
 
-//TODO: XML+
 /// <summary>
 /// Класс для демонстрации  работы классов Person и PersonList,
 /// выполняет последовательностью выполнения программы
 /// </summary>
 internal class Program
 {
-    //TODO: XML+
     /// <summary>
     /// Точка входа в программу
     /// </summary>
@@ -65,7 +63,6 @@ internal class Program
         Console.ReadKey();
         Console.Clear();
 
-        //TODO: comments+
         secondList.Add(firstList[1]);
 
         Console.WriteLine("Проверка копирования " +
@@ -142,27 +139,25 @@ internal class Program
         ExecuteWithValidation("Введите пол " +
             "(0 - Мужчина, 1 - Женщина): ", input =>
             {
-                //TODO: switch-case +
                 switch (input)
                 {
-                case "0":
-                {
-                    tempPerson.Gender = Gender.Male;
-                    break;
-                }
+                    case "0":
+                    {
+                        tempPerson.Gender = Gender.Male;
+                        break;
+                    }
 
-                case "1":
-                {
-                    tempPerson.Gender = Gender.Female;
-                    break;
-                }
+                    case "1":
+                    {
+                        tempPerson.Gender = Gender.Female;
+                        break;
+                    }
 
-                default:
-                {
-                    throw new ArgumentException(
-                        "Введите корректное число (0 или 1)");
-                }
-
+                    default:
+                    {
+                        throw new ArgumentException(
+                            "Введите корректное число (0 или 1)");
+                    }
                 }
             });
 
