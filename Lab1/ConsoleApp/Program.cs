@@ -2,8 +2,10 @@
 using System;
 using System.Reflection;
 
+//TODO: XML
 internal class Program
 {
+    //TODO: XML
     private static void Main(string[] args)
     {
         //  Создание двух списков персон по 3 человека в каждом
@@ -58,6 +60,7 @@ internal class Program
         Console.ReadKey();
         Console.Clear();
 
+        //TODO: comments
         secondList.Add(firstList[1]); // Копируем ссылку на объект
 
         Console.WriteLine("Проверка копирования " +
@@ -138,6 +141,7 @@ internal class Program
         ExecuteWithValidation("Введите пол " +
             "(0 - Мужчина, 1 - Женщина): ", input =>
             {
+                //TODO: switch-case
                 if (input == "0")
                 {
                     tempPerson.Gender = Gender.Male;

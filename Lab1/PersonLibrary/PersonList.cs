@@ -20,7 +20,10 @@ namespace PersonLibrary
         /// </summary>
         private const int GrowthFactor = 2;
 
+        //TODO: XML
         private Person[] _items;
+
+        //TODO: XML
         private int _count;
 
         /// <summary>

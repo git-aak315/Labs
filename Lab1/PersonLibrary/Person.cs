@@ -21,8 +21,13 @@ namespace PersonLibrary
         /// </summary>
         public const int MinimumAge = 0;
 
+        //TODO: XML
         private string _name;
+
+        //TODO: XML
         private string _surname;
+
+        //TODO: XML
         private int _age;
 
         /// <summary>
